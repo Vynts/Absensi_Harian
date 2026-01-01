@@ -1,0 +1,60 @@
+{% extends "template.html" %} {% block title %} Absensi {% endblock %} {% block
+konten %}
+<h4 class="text-center my-5">Edit {{ data.nama }}</h4>
+
+
+<form action="/laporansimpan" class="container m-5" method="post">
+  <input type="hidden" name="idabsen" value="{{ data.idabsen }}">
+  <div class="row my-4">
+    <label class="col-sm-2 col-form-label">Tanggal Masuk</label>
+    <div class="col-sm-10">
+      <input class="form-control" type="date" name="tanggal" value="{{ data.tanggal }}">
+    </div>
+    </div>
+    <div class="row my-4">
+    <label class="col-sm-2 col-form-label">Tanggal/Waktu Masuk</label>
+    <div class="col-sm-10">
+      <input class="form-control" type="time" name="tgl_masuk" value="{{ data.tgl_masuk }}">
+    </div>
+    </div>
+    <div class="row my-4">
+    <label class="col-sm-2 col-form-label">Tanggal/Waktu Pulang</label>
+    <div class="col-sm-10">
+      <input class="form-control" type="time" name="tgl_pulang" value="{{ data.tgl_pulang }}">
+    </div>
+    </div>
+    <div class="row my-4">
+      <label class="col-sm-2 col-form-label">Status Masuk</label>
+    <div class="col-sm-10">
+      <select name="status_masuk" class="form-control">
+        <option value="0">Masuk</option>
+        <option value="1">Tidak Masuk</option>
+      </select>
+    </div>
+    </div>
+    <div class="row my-4">
+      <label class="col-sm-2 col-form-label">Status Pulang</label>
+    <div class="col-sm-10">
+      <select name="status_pulang" class="form-control">
+        <option value="0">Masuk</option>
+        <option value="1">Tidak Masuk</option>
+      </select>
+    </div>
+    </div>
+    <div class="row my-4">
+      <label class="col-sm-2 col-form-label">Status</label>
+      <div class="col-sm-10">
+        <select name="status" class="form-control">
+          <option value="tk">Tanpa Keterangan</option>
+          <option value="masuk">Masuk</option>
+          <option value="alpha">Alpha</option>
+          <option value="izin">Izin</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <input type="submit" class="btn btn-success" />
+  <a class="btn btn-warning text-white" href="/laporan">Kembali</a>
+</form>
+{% endblock %}

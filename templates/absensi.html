@@ -1,0 +1,40 @@
+{% extends "template.html" %} {% block title %} Absensi {% endblock %} {% block
+konten %}
+
+{% for i in data %}
+<h4 class="text-center my-5">Selamat datang {{i.nama}},<br> apakah anda ingin absen harian?</h4>
+{% endfor %}
+<form class="container m-5" method="post">
+  <div class="row my-4">
+    <label class="col-sm-2 col-form-label">Tanggal Masuk</label>
+    <div class="col-sm-10">
+      <input class="form-control" type="datetime-local" name="tanggal">
+    </div>
+    </div>
+    <div class="row my-4">
+      <label class="col-sm-2 col-form-label">Status Kehadiran</label>
+    <div class="col-sm-10">
+      <select name="statuskehadiran" class="form-control">
+        <option value="masuk">Masuk</option>
+        <option value="pulang">Pulang</option>
+      </select>
+    </div>
+    </div>
+    <div class="row my-4">
+      <label class="col-sm-2 col-form-label">Status</label>
+      <div class="col-sm-10">
+        <select name="status" class="form-control">
+          <option value="tk">Tanpa Keterangan</option>
+          <option value="masuk">Masuk</option>
+          <option value="alpha">Alpha</option>
+          <option value="izin">Izin</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <input type="submit" class="btn btn-success" />
+  <a class="btn btn-warning text-white" href="/datasiswa">Kembali</a>
+</form>
+
+{% endblock %}

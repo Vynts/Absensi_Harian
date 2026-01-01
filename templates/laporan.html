@@ -1,0 +1,45 @@
+{% extends "template.html" %} {% block title %} Laporan Absensi {% endblock %}
+{% block konten %}
+
+<div class="container mt-3">
+  <form class="row g-2" action="/laporan" method="GET">
+    <div class="col-sm-10">
+      <input type="date" name="tanggal" class="form-control" />
+    </div>
+    <div class="col-sm-2">
+      <button type="submit" class="btn btn-primary w-100">Tampilkan</button>
+    </div>
+  </form>
+</div>
+
+<div class="container my-5">
+  <table class="table table-bordered">
+    <thead class="table-secondary">
+      <th>Id</th>
+      <th>Siswa</th>
+      <th>Tanggal</th>
+      <th>Waktu Masuk</th>
+      <th>Waktu Pulang</th>
+      <th>Status</th>
+      <th>Aksi</th>
+    </thead>
+    {% for i in data %}
+    <tbody>
+      <td>{{ loop.index }}</td>
+      <td>{{ i.nama }}</td>
+      <td>{{ i.tanggal }}</td>
+      <td>{{ i.tgl_masuk }}</td>
+      <td>{{ i.tgl_pulang }}</td>
+      <td>{{ i.status }}</td>
+      <td>
+        <a class="btn btn-primary" href="/editlaporan/{{ i.idabsen }}">Edit</a>
+        <a class="btn btn-danger" href="/deleteabsensi/{{ i.idabsen }}"
+          >Hapus</a
+        >
+      </td>
+    </tbody>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

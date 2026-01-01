@@ -1,0 +1,35 @@
+{% extends "template.html" %}
+{% block title %} Data Siswa {% endblock %}
+
+{% block konten %} 
+
+<div class="container my-5">
+    <table class="table table-bordered">
+        <thead class="table-secondary">
+            <th>Id</th>
+            <th>NISN</th>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Jurusan</th>
+            <th>Jenis Kelamin</th>
+            <th>Aksi</th>
+        </thead>
+        {% for i in data %}
+        <tbody>
+            <td>{{ loop.index }}</td>
+            <td>{{ i.nisn }}</td>
+            <td>{{ i.nama }}</td>
+            <td>{{ i.kelas }}</td>
+            <td>{{ i.jurusan }}</td>
+            <td>{{ i.jenkel }}</td>
+            <td><a class="btn btn-success" href="/absensi/{{ i.idsiswa }}">Absen</a>
+                <a class="btn btn-primary" href="/editsiswa/{{ i.idsiswa }}">Edit</a>
+                <a class="btn btn-danger" href="/deletesiswa/{{ i.idsiswa }}">Hapus</a></td>
+        </tbody>
+        {% endfor %}
+    </table>
+    <a class="btn btn-success" href="/siswa">Tambah Data</a>
+</div>
+
+
+{% endblock %}
